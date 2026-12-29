@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Iowa Race Data Desk · Story Field Guide № 012</title>
+<meta name="description" content="How Iowa voted in 2026: a dot map of all 99 counties, with polls, voter registration, campaign money, 18 state Senate districts and what the candidates said.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/iowa/guide.css"></head><body>
+<canvas id="map" tabindex="0" role="img" aria-label="Dot map of Iowa’s 99 counties. Arrow keys move the map, plus and minus zoom, zero resets. Use Find to open a county by name; the Counties view lists every value."></canvas>
+<aside class="side0" id="side0" aria-label="Guide navigation">
+<header class="mast"><span class="k">How Iowa voted in 2026</span><div class="title">Iowa Race<br>Data Desk.</div><span class="k no">Field Guide № 012</span><span class="k tg">A Story Field Guide Project</span><a class="back" href="./">← All Field Guides</a></header>
+<p class="intro">Iowa elected a Democratic governor and a Democratic senator on the same night, by very different margins. Pick a county to see how it voted, or change the layer to compare the two races.</p>
+<details class="grp"><summary>Layers</summary><div><div id="lay" role="radiogroup" aria-label="Map measure"></div><div id="tog" style="margin-top:12px"></div></div></details>
+<details class="grp"><summary>Legend</summary><div id="lgd" class="lgd"></div></details>
+<details class="grp" open><summary>Explore</summary><div id="nav"></div></details>
+</aside>
+<div class="top"><button class="b" id="ptog" aria-expanded="true">Hide panel</button>
+<div class="find"><input id="q" type="search" placeholder="Find a county, person or pollster" aria-label="Find a county, person, pollster or issue" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qr"><kbd>/</kbd><div class="qr" id="qr" role="listbox" hidden></div></div>
+<div class="dl"><button id="dlb" aria-expanded="false" aria-controls="dlm">Download</button><div class="dlm" id="dlm" hidden><button data-ex="html"><b>HTML file</b><span class="k">Works on its own</span></button><button data-ex="social"><b>Social post</b><span class="k">1080 × 1350 PNG</span></button><button data-ex="poster"><b>Poster</b><span class="k">16 × 60 in, 300 dpi PNG</span></button><p id="dls" role="status">The images use the layer now on the map.</p></div></div>
+<div class="zoom" role="group" aria-label="Map zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit">Reset</button></div></div>
+<div id="mm" aria-hidden="true"><span class="k">Field Guide № 012</span><div class="title">Iowa Race<br>Data Desk.</div><span>Tap a county to see how it voted.</span></div>
+<div class="strip" id="strip"></div>
+<aside class="card" id="card" aria-live="polite" hidden></aside>
+<main id="sheet" tabindex="-1" hidden><div class="shut"><span class="k" id="where"></span><button id="shut">Back to the map</button></div><p id="state" class="msg" role="status" hidden></p>
+<section id="v-districts" hidden><h1 id="dh"></h1><p id="dp"></p>
+<div class="bar"><label class="f">Show<select id="dshow"><option value="all">All 18 senators</option><option value="stay">Staying in the Senate</option><option value="go">Leaving or lost in November</option><option value="28">On the ballot in 2028</option></select></label>
+<label class="f">Measure<select id="dmeas"></select></label><label class="f">Order by<select id="dsort"><option value="v">Weakest for Democrats first</option><option value="d">District number</option></select></label></div>
+<div class="two"><div><div class="ends" id="dends"></div><div id="dlist"></div><p class="m" id="dnote"></p></div><aside class="side" id="dside" aria-live="polite"></aside></div></section>
+
+<section id="v-polls" hidden><h1 id="ph"></h1><p id="pp"></p>
+<div class="bar"><label class="f">Race<select id="prace"></select></label><label class="f">Polls ending on or before<input type="date" id="pasof"></label><label class="f">Look back<select id="pdays"><option value="14">14 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="0">All polls</option></select></label><label class="ck"><input type="checkbox" id="ppart" checked>Include partisan polls at half weight</label></div>
+<h2>Sources side by side</h2><div class="ends" id="pends"></div><div id="psrc"></div><p class="m" id="psrcn"></p>
+<h2>Every poll in the window</h2><div id="pchart"></div><p class="m">Each dot is one poll. Hollow dots are partisan. <span class="desk">Diamonds are uploads.</span></p>
+<div class="scroll"><table id="ptab"></table></div>
+<p class="m">Poll weight = source weight × √(sample ÷ 600) × a factor that halves every 14 days, then × ½ if partisan. A poll that arrives from two sources counts once, using the pollster's own release first.</p></section>
+
+<section id="v-record" hidden><h1>Who got Iowa right in 2026</h1><p id="rp"></p><div id="rlist"></div><p class="m">Each pollster's last poll of each race in the final 45 days, compared with the certified margin. One or two races is a small test, so treat close rankings as ties.</p></section>
+
+<section id="v-counties" hidden><h1 id="ch"></h1><p id="cp"></p>
+<div class="bar"><label class="f">Across<select id="cx"></select></label><label class="f">Up<select id="cy"></select></label><label class="f">Find a county<input type="search" id="cq"></label></div>
+<div id="cchart"></div><p class="m" id="cn"></p><div class="scroll"><table id="ctab"></table></div>
+<h2>Registered voters statewide</h2><div id="creg"></div><p class="m" id="cregn"></p></section>
+
+<section id="v-issues" hidden><h1 id="ih">Issues and messaging</h1><p id="ip"></p>
+<div class="bar"><label class="f">Issue<select id="iissue"></select></label><label class="f">Person<select id="iwho"></select></label><label class="ck"><input type="checkbox" id="iver">Only checked sources</label></div>
+<div id="isal" class="iss"></div><h2>Who has said what</h2><p class="m">Counts of statements on file. Choose a number to read them. A blank means nothing is on file, not that the senator is silent.</p><div class="scroll"><table id="imat"></table></div>
+<div class="cols"><div><h2>The 18 senators</h2><div id="iours"></div></div><div><h2>Other politicians</h2><div id="iothers"></div></div></div><div id="igap"></div><details class="add desk"><summary>Add a statement</summary><div id="fstatement"></div></details></section>
+
+<section id="v-attacks" hidden><h1 id="ah">Attacks and opposition ads</h1><p id="ap"></p>
+<div class="bar"><label class="f">Aimed at<select id="aparty"><option value="D">Democrats</option><option value="R">Republicans</option><option value="">Everyone</option></select></label><label class="f">Issue<select id="aissue"></select></label></div><div id="abars"></div><div id="alist"></div><div id="agap"></div><details class="add desk"><summary>Add an ad or attack</summary><div id="fattack"></div></details></section>
+
+<section id="v-events" hidden><h1 id="eh">Events</h1><p id="ep"></p>
+<div class="bar"><label class="f">Show<select id="eshow"><option value="up">Upcoming</option><option value="past">Past</option><option value="all">All</option></select></label><label class="f">Side<select id="eside"><option value="">Everyone</option><option value="candidate">Democratic candidates</option><option value="opponent">Opponents</option><option value="neutral">Neutral</option></select></label><label class="f">Person<select id="ewho"></select></label></div><div id="elist"></div><div id="egap"></div><details class="add desk" open><summary>Add an event</summary><div id="fevent"></div></details></section>
+
+<section id="v-debates" hidden><h1 id="bh">Debates and debate prep</h1><p id="bp"></p>
+<h2>Build a prep sheet</h2><div class="bar"><label class="f">Preparing<select id="gwho"></select></label><label class="f">Against<select id="gopp"></select></label><label class="f">Issue<select id="gissue"></select></label></div><div id="gsheet"></div>
+<div class="bar"><button class="p" id="gask" hidden>Draft practice questions and answers</button><button id="gcopy">Copy the sheet</button></div><div id="gout" aria-live="polite"></div>
+<h2>Past debates</h2><p class="m" id="bnote"></p><div id="blist"></div><div id="bgap"></div><details class="add desk"><summary>Add a debate note</summary><div id="fdebate"></div></details></section>
+
+<section id="v-money" hidden><h1 id="mh">Campaign money</h1><div id="mbody"></div></section>
+
+<section id="v-sources" hidden><h1>Sources &amp; Method</h1><div id="method"><h2>What this guide is</h2><p>An atlas of how Iowa voted for governor and U.S. senator on November 3, 2026, and of the 18 Democratic state senators around those races. It joins certified results, voter registration, published polls, campaign finance and Census estimates, county by county and district by district.</p>
+<h2>How to read the map</h2><p>Each county is filled with the same grid of dots. The dots grow with the measure chosen under Layers, so a dark county is high on that measure and a pale one is low. For the two races the measure is the Democratic share of the two-party vote. A heavy outline marks a county the Democrat carried. The dots do not mark where voters live, and large counties are not necessarily populous ones.</p>
+<h2>Method</h2><ul><li>Margins on the map and in Counties use two-party votes. Statewide margins use every vote cast, as in the state canvass.</li><li>The poll blend weights each poll by source, sample size and age, and counts partisan polls at half. A poll that arrives from two sources counts once.</li><li>Pollster scores compare each firm’s last poll in the final 45 days with the certified margin.</li><li>Registration figures count active voters on the December 1, 2026 voter file.</li><li>Census figures are 2020–2024 five-year estimates and carry margins of error, widest in small counties.</li><li>County shapes come from the U.S. Census Bureau’s cartographic boundary files, through the us-atlas package. Distances on the map are computed from those shapes.</li></ul>
+<h2>What to be careful with</h2><ul><li>Data was gathered through December 29, 2026 and does not refresh by itself.</li><li>State Senate district results come from Wikipedia and Poliwave, not the state canvass.</li><li>Statements were collected by an automated reader from public pages. They are a sample, not a full record. Items marked “Not checked” have not been confirmed at the source.</li></ul>
+<h2>Use of AI</h2><p>Claude, from Anthropic, helped collect, check, write and draw this guide. It is not a source for any figure here. The style is inspired by an infographic poster about the Boeing 787.</p></div><h2>Built-in sources</h2><p>Turn a source off to remove it from every view. Weight sets how much a poll source counts in the blend.</p><div class="scroll"><table id="stab"></table></div><div class="desk"><h2>Upload internal data</h2><p>Add a CSV or Excel file, or paste cells from a spreadsheet. Everyone you give edit access to this page can read uploads. People with view-only access cannot.</p>
+<div class="bar"><label class="f">What is it?<select id="ukind"><option value="internal">Internal poll</option><option value="rcp">RealClearPolling average</option><option value="silver">Silver Bulletin average</option><option value="other">Another public poll</option><option value="place">Numbers by county or Senate district</option></select></label><label class="f">Name for this upload<input type="text" id="uname" maxlength="80"></label></div>
+<div class="drop" id="udrop"><input type="file" id="ufile" accept=".csv,.tsv,.txt,.xlsx,.xls" aria-label="Choose a file"> or drop a file here</div>
+<label class="f">Or paste rows, with the column names on the first line<textarea id="utext" spellcheck="false"></textarea></label>
+<p class="m" id="uhelp"></p><div class="bar"><button id="ucheck">Check the data</button><button id="usample">Fill in a sample</button><button id="utmpl" hidden>Download a template</button></div><div id="uprev" aria-live="polite"></div>
+<h2>Your uploads</h2><div id="ulist"></div></div></section>
+</main>
+<footer><span>Unofficial compilation of public records and polls. Site leverages AI generated content from Anthropic. <i>Style inspired by a 787 infographic. </i>v1.0 - updated 12/29/26</span><a href="#sources">Sources &amp; Method</a></footer>
+<div id="tip" hidden></div>
+<script>window.GUIDE_HIDE=["attacks", "debates"]</script><script src="assets/iowa/logic.js"></script><script src="assets/iowa/app.js"></script><script src="assets/iowa/features.js"></script><script src="assets/iowa/map.js"></script><script src="assets/iowa/export.js"></script>
+</body></html>
