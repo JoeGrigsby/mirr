@@ -1,0 +1,114 @@
+@font-face{font-family:Jost;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/jost-500-normal.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/jost-700-normal.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:800;font-style:normal;font-display:swap;src:url(fonts/jost-800-normal.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500;font-style:italic;font-display:swap;src:url(fonts/jost-500-italic.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:700;font-style:italic;font-display:swap;src:url(fonts/jost-700-italic.woff2) format('woff2')}
+@font-face{font-family:'Libre Bodoni';font-weight:700;font-display:swap;src:url(fonts/libre-bodoni-700.woff2) format('woff2')}
+/* Ink and paper are sampled from the scan. --red is the navy's twin: same muted, inky weight, turned to red. */
+:root{color-scheme:light;--paper:#ece0ce;--ink:#1d2657;--red:#932b27;--rule:#1d265766;--sheet:var(--paper) url(paper.webp) 0 0/256px;--L:env(safe-area-inset-left,0px);--R:env(safe-area-inset-right,0px);--B:calc(env(safe-area-inset-bottom,0px) + 34px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--sheet);color:var(--ink);font:500 16px/1.4 Jost,Futura,"Century Gothic",sans-serif;overflow:hidden;position:relative}
+#map{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--B));touch-action:none;cursor:grab;display:block;user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}#map.hit{cursor:pointer}#map.pick{cursor:crosshair}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:2px}
+/* printed box: paper, a double rule like the map key, and worn ink over everything in it */
+.box{background:var(--sheet);border:2.5px solid var(--ink);padding:5px}
+.box::before{content:"";position:absolute;inset:3px;border:1.25px solid var(--ink);pointer-events:none}
+.box::after,#tip::after{content:"";position:absolute;inset:-3px;background:url(wear.png) 0 0/170px;pointer-events:none;z-index:4}
+.press{filter:url(#press)}
+#panel{position:absolute;top:18px;left:calc(18px + var(--L));width:346px;max-height:calc(100% - 36px - var(--B));display:flex;flex-direction:column}
+header{display:flex;align-items:center;padding:7px 6px 5px 16px}
+h1{margin:0;flex:1;font-weight:800;font-size:34px;line-height:1;letter-spacing:.1em}
+#fold{width:44px;height:44px;display:grid;place-items:center}
+#fold svg{transition:transform .2s}.shut #fold svg{transform:rotate(180deg)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink)}
+nav button{min-height:44px;font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+nav button:not(:nth-child(3n+1)){border-left:1.25px solid var(--ink)}nav button:nth-child(n+4){border-top:1.25px solid var(--ink)}
+nav button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.pane{padding:14px 15px;overflow:auto;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain;min-height:0}
+#clear{flex:none;min-height:46px;border-top:2px solid var(--ink);font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+#clear:hover{background:var(--ink);color:var(--paper)}
+.shut nav,.shut .pane,.shut #clear{display:none}
+p{margin:0}.big{font:700 40px/1 "Libre Bodoni",Bodoni,Georgia,serif}
+.in{width:100%;height:44px;flex:none;border:2px solid var(--ink);border-radius:0;background:transparent;padding:0 12px;font-size:16px;-webkit-appearance:none;appearance:none}
+.in::placeholder{color:#1d2657b0;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,.act{border:1.5px solid var(--ink);padding:0 11px;min-height:40px;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.chips [aria-pressed=true],.act:hover,.act.on{background:var(--ink);color:var(--paper)}
+.act:disabled{opacity:.55;cursor:default}
+#list{list-style:none;margin:0 -15px -14px;padding:0;overflow:auto;border-top:1.25px solid var(--ink);flex:1 1 300px;min-height:120px}
+#list button{display:flex;width:100%;min-height:44px;align-items:center;gap:10px;padding:5px 15px;text-align:left;border-bottom:1px solid #1d26572e;font:italic 500 14.5px/1.2 Jost,Futura,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+#list button:hover{background:#1d265714}
+#list svg{flex:none}#list button.t{font:700 18px/1.2 "Libre Bodoni",Bodoni,Georgia,serif;letter-spacing:0;text-transform:none}
+#list .none{padding:14px 15px}
+.signs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.signs button{display:grid;place-items:center;height:54px}
+.signs svg{width:46px;height:46px;overflow:visible}
+.signs path,.signs circle{fill:none;stroke:var(--ink);stroke-width:2.2}
+.signs text{font:500 19px Jost,Futura,sans-serif;fill:var(--ink);text-anchor:middle}
+.signs [aria-pressed=true] path,.signs [aria-pressed=true] circle{fill:var(--red);stroke:var(--red)}
+.signs [aria-pressed=true] text{fill:var(--paper)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ends{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center}
+.out{border-top:1.25px solid var(--rule);padding-top:12px}
+.out:empty{display:none}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.key span{display:flex;align-items:center;gap:8px;font-size:15px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid #1d26572e}
+.rows b{font-weight:700}.rows small{grid-column:2;font-size:14px;line-height:1.35}
+.rows.wx li{grid-template-columns:58px minmax(0,1fr)}.rows .deg{font:700 25px/1 "Libre Bodoni",Bodoni,Georgia,serif}
+.rows.tr li{display:block;padding:0}.rows.tr button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:48px;padding:7px 0;text-align:left}.rows.tr button:hover{background:#1d265714}.rows.tr small{display:block}
+.fine{font-size:14px;line-height:1.4}.fine a{color:var(--red);font-weight:700;overflow-wrap:anywhere}
+#card{position:absolute;width:296px;max-width:calc(100vw - 40px);padding:17px 19px 16px;z-index:3}
+#card h2{margin:0 30px 0 0;font:700 24px/1.1 "Libre Bodoni",Bodoni,Georgia,serif}
+#card p{margin-top:6px}
+#card .k{font-style:italic;margin-top:3px;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+#card .row{margin-top:12px}
+#card .act{font-size:13px;padding:0 9px}
+#card a{display:inline-flex;align-items:center;min-height:38px;color:var(--red);font-weight:700;text-underline-offset:3px}
+#x{position:absolute;right:6px;top:7px;width:44px;height:44px;display:grid;place-items:center}
+#zoom{position:absolute;right:calc(18px + var(--R));bottom:calc(74px + var(--B));display:grid;width:56px}
+#zoom button{height:44px;display:grid;place-items:center}#zoom button+button{border-top:1.25px solid var(--ink)}
+#zoom button:hover{background:#1d265714}
+#scale{position:absolute;right:calc(18px + var(--R));bottom:calc(14px + var(--B));pointer-events:none;background:var(--sheet);padding:3px 24px 7px 12px;text-align:center}
+#nums{display:flex;justify-content:space-between;font-size:14px;line-height:1.3;font-weight:500}
+#nums span{width:0;display:flex;justify-content:center;white-space:nowrap}
+#bar{display:flex;border:1.5px solid var(--ink);height:11px}
+#bar i{flex:1;background:linear-gradient(var(--ink) 50%,transparent 50%)}#bar i:nth-child(even){background:linear-gradient(transparent 50%,var(--ink) 50%)}
+#tip{position:absolute;pointer-events:none;background:var(--sheet);border:1.5px solid var(--ink);padding:3px 9px;font:italic 500 14px/1.3 Jost,Futura,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;transform:translate(-50%,-150%)}
+#load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:700}
+@media(max-width:620px){
+ #panel{left:calc(8px + var(--L));right:calc(8px + var(--R));top:auto;bottom:calc(8px + var(--B));width:auto;max-height:52%}
+ header{padding:0 2px 0 13px}h1{font-size:23px}
+ nav button{min-height:42px;font-size:14px}
+ .pane{padding:12px}#list{margin:0 -12px -12px}#fold svg{transform:rotate(180deg)}.shut #fold svg{transform:none}
+ #zoom{right:calc(12px + var(--R));top:12px;bottom:auto}#scale{right:auto;left:calc(8px + var(--L));top:8px;bottom:auto}
+ .signs{grid-template-columns:repeat(7,1fr)}.signs svg{width:38px;height:38px}.signs button{height:46px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Field Guide furniture: identity line, footer, downloads, Sources & Method */
+.guide{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 15px;min-height:38px;border-bottom:1.25px solid var(--ink);font-size:14px}
+.guide a{color:inherit;font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:38px}
+.shut .guide{display:none}
+footer{position:absolute;left:0;right:0;bottom:0;height:var(--B);padding:0 calc(18px + var(--R)) env(safe-area-inset-bottom,0px) calc(18px + var(--L));display:flex;align-items:center;gap:16px;background:var(--sheet);border-top:2px solid var(--ink);font-size:13.5px;line-height:1.25;z-index:5}
+footer>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer .v{flex:none;font-weight:500}
+footer button{flex:none;min-height:32px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#dlm{position:absolute;right:calc(18px + var(--R));bottom:calc(var(--B) + 10px);width:290px;z-index:6}
+#dlm button{display:block;width:100%;padding:10px 14px;text-align:left;border-bottom:1.25px solid var(--rule)}
+#dlm button:hover{background:#1d265714}#dlm button:disabled{opacity:.5;cursor:default}
+#dlm b,#dlm small{display:block}#dlm b{font-size:16px}#dlm small{font-size:14px}#dlm p{padding:10px 14px;font-size:14px}
+#sm{position:absolute;z-index:7;inset:18px 18px calc(var(--B) + 18px);max-width:760px;margin:auto;display:flex;flex-direction:column}
+#sm header{padding:8px 6px 8px 20px;border-bottom:2px solid var(--ink)}
+#sm h1{font-size:25px;letter-spacing:.05em}#sm .in2{overflow:auto;padding:4px 20px 22px;overscroll-behavior:contain}
+#sm h2{margin:20px 0 6px;font:700 21px/1.2 "Libre Bodoni",Bodoni,Georgia,serif}#sm p,#sm li{max-width:66ch}
+#sm ul{margin:6px 0;padding-left:20px}#sm li{margin:5px 0}#sm a{color:var(--red);font-weight:700}
+#smx{width:44px;height:44px;display:grid;place-items:center}
+.s{display:none}
+@media(max-width:1340px){footer .l{display:none}.s{display:inline}}
+@media(max-width:620px){:root{--B:calc(env(safe-area-inset-bottom,0px) + 56px)}footer{padding-left:12px;padding-right:12px;gap:0 14px;font-size:13px;flex-wrap:wrap;align-content:center}footer>span{flex:1 0 100%}footer .v{margin-right:auto}footer button{min-height:30px}#dlm{right:12px}#sm{inset:10px 10px calc(var(--B) + 10px)}.guide{padding:0 12px}}
+@media(max-height:640px) and (min-width:621px){.guide{min-height:32px}.guide a{min-height:32px}h1{font-size:28px}nav button{min-height:38px}}
