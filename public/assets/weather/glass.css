@@ -1,0 +1,95 @@
+/* Lit glass. Every surface lets the place behind it through, and one light falls on all of them.
+   --tint and --glow come from the photo; --lx and --ly are where the light is, seen from that element. */
+@property --tint{syntax:"<color>";inherits:true;initial-value:#16211f}
+@property --glow{syntax:"<color>";inherits:true;initial-value:#cfe3dc}
+:root:root:root{color-scheme:dark;--tint:#16211f;--glow:#cfe3dc;transition:--tint 1100ms,--glow 1100ms;
+--ground:#1b2827;--ink:#fff;--ink-soft:#ffffffe6;--on-ink:#14201e;--on-slab:#fff;--on-slab-soft:#ffffffe6;--signal:#ff7a45;--signal-ink:#ffb493;--on-signal:#1d0f08;--edge:#ffffff70;--hairline:#ffffff1f;
+--raised:color-mix(in srgb,var(--tint) 70%,transparent);--well:#ffffff12;--slab:var(--raised);
+--lift:0 26px 60px -12px #00000080,0 2px 8px #00000033;--lift-small:0 6px 16px #00000047;--sink:none}
+
+.qi-panel,.qi-slab,.qi-well,#alerts details,.photo footer,footer{--lx:70%;--ly:-40px;--a:75%;position:relative;
+ background:radial-gradient(460px circle at var(--lx) var(--ly),color-mix(in srgb,var(--glow) 17%,transparent),transparent 72%),linear-gradient(168deg,#ffffff17,#ffffff05 42%,#0000002b),color-mix(in srgb,var(--tint) var(--a),transparent)!important;
+ box-shadow:var(--lift),inset 0 -22px 44px -18px #0000004d}
+.qi-slab{--a:79%}
+.qi-panel,.qi-slab,.photo footer{backdrop-filter:blur(26px) saturate(1.5)!important;-webkit-backdrop-filter:blur(26px) saturate(1.5)!important}
+footer{--a:66%;border-radius:var(--radius-tile);padding:12px 20px!important}
+.qi-well,#alerts details{--a:0%;background:radial-gradient(240px circle at var(--lx) var(--ly),color-mix(in srgb,var(--glow) 11%,transparent),transparent 74%),linear-gradient(165deg,#ffffff14,#ffffff05)!important;box-shadow:0 8px 20px -8px #00000059,inset 0 -10px 20px -10px #0000004d}
+/* the lit edge */
+.qi-panel::before,.qi-slab::before,.qi-well::before,#alerts details::before,footer::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.25px;pointer-events:none;
+ background:radial-gradient(380px circle at var(--lx) var(--ly),#fff,color-mix(in srgb,var(--glow) 55%,transparent) 38%,#ffffff24 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:breathe 7s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-1.7s)}
+.qi-well::before,#alerts details::before{background:radial-gradient(200px circle at var(--lx) var(--ly),#ffffffb3,#ffffff1f 90%)}
+@keyframes breathe{from{opacity:.62}to{opacity:1}}
+.qi-well{transition:transform 420ms cubic-bezier(.3,1.5,.5,1)}
+@media(hover:hover){.qi-well:hover{transform:translateY(-3px) scale(1.015)}}
+#alerts details{transition:transform 420ms cubic-bezier(.3,1.5,.5,1)}#alerts details:active{transform:scale(.985)}
+
+.qi-button{background:linear-gradient(170deg,#ffffff38,#ffffff14)!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff66,var(--lift-small)!important;transition:transform 320ms cubic-bezier(.3,1.6,.5,1)}
+.qi-button.primary{background:linear-gradient(175deg,#fffffff5,#ffffffc9)!important;color:var(--on-ink)!important}
+.qi-button:active{transform:scale(.95)}
+.qi-chip{background:linear-gradient(170deg,#ffffff2b,#ffffff0d),color-mix(in srgb,var(--tint) 80%,transparent);color:#fff;box-shadow:inset 0 1px 0 #ffffff59;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.photo header #live:not(.live){color:#fff}
+.qi-chip.live{background:linear-gradient(170deg,#ff9a66f2,#ff6a34e6);color:var(--on-signal);box-shadow:inset 0 1px 0 #ffffff8c,0 0 26px #ff7a4573}
+#live.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:1px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+
+/* navigation */
+.dock>.fluid{filter:drop-shadow(0 10px 22px #0006)}
+.dock>.fluid g{fill:var(--tint)}
+.dock .qi-segments button,#find button{color:#ffffffde}
+.dock .qi-segments button[aria-pressed=true],.stage .qi-segments button[aria-pressed=true],#find.open button{color:var(--on-ink)}
+.qi-segments>.fluid,.stage .qi-segments>.fluid{--pill:#fff;opacity:.93}
+#find.open button{background:linear-gradient(175deg,#fffffff5,#ffffffc9)}
+.stage .qi-segments{background:linear-gradient(170deg,#ffffff0d,#ffffff21)!important;box-shadow:inset 0 2px 6px #00000040,inset 0 -1px 0 #ffffff2b!important}
+
+/* the clock: bars are light caught in glass */
+#clock .dome{fill:url(#dome)}
+#clock .rim{stroke:url(#rim);stroke-width:1.5;opacity:1}
+#clock .bar{fill:url(#beam);stroke:#ffffff80;stroke-width:1}
+#clock .gone .bar{opacity:.5;fill:url(#beam)}
+#clock .on .bar{fill:#fff;stroke:#fff;filter:drop-shadow(0 0 10px var(--glow))}
+#clock .hand{filter:drop-shadow(0 0 7px #ff7a45);animation:ember 3.2s ease-in-out infinite alternate}
+@keyframes ember{from{stroke:#ff6a34}to{stroke:#ff9a6b}}
+#clock .ghost .bar{animation:wake 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-130ms)}
+@keyframes wake{from{opacity:.18}to{opacity:.6}}
+#clock .in text{animation:resolve 620ms var(--ease-settle) both;animation-delay:var(--d)}
+
+/* rain and days */
+#rain i{background:linear-gradient(to top,#ffffff1f,color-mix(in srgb,var(--glow) 80%,transparent))!important;border:0!important;box-shadow:inset 0 1px 0 #ffffffb3,inset 0 0 0 1px #ffffff2e!important;transform-origin:bottom;animation:grow 760ms cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*18ms)}
+#rain i.now{background:linear-gradient(to top,#ff7a4566,#ff8c5c)!important;box-shadow:0 0 16px #ff7a4599!important}
+@keyframes grow{from{transform:scaleY(0)}}
+.track{border-radius:8px;background:#ffffff0d;box-shadow:inset 0 1px 3px #0000004d}
+.track i{background:linear-gradient(90deg,#ffffff2b,color-mix(in srgb,var(--glow) 88%,transparent));box-shadow:inset 0 1px 0 #ffffffa6,0 0 14px color-mix(in srgb,var(--glow) 28%,transparent);transform-origin:left;animation:stretch 900ms cubic-bezier(.3,1.25,.5,1) both;animation-delay:calc(var(--i)*55ms + 160ms)}
+@keyframes stretch{from{transform:scaleX(0)}}
+.track b{border-color:#fff;box-shadow:0 0 16px #ff7a45;animation:resolve 500ms both;animation-delay:900ms}
+.days li,#read>*,#alerts>*{animation:resolve 620ms var(--ease-settle) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes resolve{from{opacity:0;filter:blur(9px);transform:translateY(10px)}}
+.days.later li,.days.later .track *{animation-play-state:paused}
+
+/* shapes waiting for their reading */
+.sk{display:block;height:12px;border-radius:6px;background:linear-gradient(100deg,#ffffff1a 30%,#ffffff4d 50%,#ffffff1a 70%) 0/260% 100%;animation:sweep 1.7s linear infinite}
+@keyframes sweep{from{background-position:130% 0}to{background-position:-130% 0}}
+.qi-well .sk+.sk{height:26px;margin:14px 0 12px;width:60%}.qi-well .sk:first-child{width:45%}.qi-well .sk:last-child{width:70%;height:12px;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#name .w{display:inline-block;white-space:nowrap}
+#name .w i{font-style:normal;display:inline-block;white-space:pre;animation:resolve 640ms var(--ease-settle) both;animation-delay:calc(var(--i)*26ms)}
+.rolling{filter:url(#smear)}
+
+/* behind the glass */
+#photo{inset:-16px!important;background:radial-gradient(90vmax 70vmax at 72% 8%,color-mix(in srgb,var(--glow) 62%,var(--ground)),transparent 70%),linear-gradient(170deg,color-mix(in srgb,var(--glow) 30%,var(--tint)),var(--tint) 75%)!important}
+#sun{position:fixed;left:0;top:0;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 34%,transparent),transparent);mix-blend-mode:screen;will-change:transform}
+#air{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* entrance: shapes bud from one drop, then the glass takes over */
+#bud{position:absolute;left:0;top:0;z-index:4;pointer-events:none;overflow:visible;transition:opacity 380ms}
+#bud g{fill:var(--tint)}
+.qi-panel,.qi-slab,footer,.dock{transition:opacity 380ms}
+.boot :is(.qi-panel,.qi-slab,footer,.dock){opacity:0}
+.boot .data *{animation-play-state:paused!important}
+footer button{border:0;background:none;padding:0;min-height:44px;margin-left:6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.calm *,.calm *::before{animation:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.qi-panel,.qi-slab,footer{--a:95%}}
+.qi-well{--ink-soft:#fff}
+#clock{margin:4px auto 0!important}.stage>details{margin-top:auto}

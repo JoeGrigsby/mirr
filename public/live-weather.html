@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Live Weather · Story Field Guide № 014</title>
+<meta name="description" content="The weather right now on a clock face, with the next twelve hours around it, rain and snow for the next two hours, official US alerts and a ten day outlook.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/weather/qi.css"><link rel="stylesheet" href="assets/weather/page.css"><link rel="stylesheet" href="assets/weather/glass.css"></head><body class="boot photo"><div id="photo" aria-hidden="true"></div><div id="sun" aria-hidden="true"></div><canvas id="air" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="smear" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="0 3"/></filter></svg><main id="main">
+<header>
+ <div class="guide"><a href="./">← All Field Guides</a><span>Live Weather · Field Guide № 014</span></div>
+ <div>
+ <div class="qi-row"><div><h1 class="qi-title" id="name">New York</h1><p class="qi-caption" id="when">Getting the local time</p></div><span class="qi-chip" id="live" role="status">Connecting</span></div>
+ <p class="qi-caption" id="said" role="status"></p>
+ </div>
+</header>
+<nav class="dock" id="dock" aria-label="Place and units"><div class="qi-segments" id="places" role="group" aria-label="Place"></div>
+ <form id="find"><input id="q" type="search" aria-label="City or postcode" placeholder="City or postcode" autocomplete="off"><button>Find a place</button></form>
+ <div class="qi-segments" id="units" role="group" aria-label="Units"><button>°F</button><button>°C</button></div></nav>
+<section class="qi-panel" id="gate" hidden><h2 class="qi-heading"></h2><p></p><button class="qi-button primary">Try again</button></section>
+<section class="qi-slab stage data"><div class="qi-row"><h2 class="qi-heading">Now and the next 12 hours</h2><div class="qi-segments" id="ring" role="group" aria-label="Show on the clock"><button aria-pressed="true">Temp</button><button aria-pressed="false">Rain</button><button aria-pressed="false">Wind</button></div></div>
+ <div id="clock"><svg tabindex="0" role="group"></svg><p class="sr" id="c0" aria-live="polite"></p><div class="centre" aria-hidden="true"><p class="qi-caption" id="c1"></p><b id="c2"></b><p class="qi-caption" id="c3"></p></div></div>
+ <p id="feel"></p>
+ <details><summary>Read the hours as a table</summary><table><thead><tr><th>Hour<th>Temp<th>Rain<th>Wind<th>Sky</tr></thead><tbody id="hours"></tbody></table></details>
+</section>
+<div class="side data">
+ <section class="qi-panel"><div class="qi-row"><h2 class="qi-heading">Official alerts</h2><span class="qi-chip" id="count" hidden></span></div><div id="alerts"></div></section>
+ <section class="qi-panel soon"><h2 class="qi-heading">Rain or snow in the next two hours</h2><p id="soon"></p><p class="qi-caption" id="past"></p><div id="rain"></div><div class="qi-axis qi-caption" id="axis"></div></section>
+ <section class="qi-panel"><div class="qi-row"><h2 class="qi-heading">Outside right now</h2></div><div id="read"></div></section>
+</div>
+<section class="qi-panel wide days data"><div class="qi-row"><h2 class="qi-heading">Coming days</h2><p class="qi-caption" id="warm"></p></div><ol id="days"></ol></section>
+<footer class="qi-caption"><p>Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), alerts from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a>. <span id="credit"></span></p>
+<p>Site leverages AI generated content from Anthropic. v1.0 - updated 01/01/27 <button id="calm" type="button">Pause motion</button> <button id="sources" type="button">Sources &amp; Method</button></p></footer>
+</main>
+<dialog id="method" aria-labelledby="mh"><div><form method="dialog"><h2 id="mh">Sources &amp; Method</h2><button class="qi-button small">Close</button></form>
+<h3>What this guide is</h3><p>The weather in one place, right now, on a clock face. The orange hand is the local time there, and each bar is one of the next twelve hours.</p>
+<h3>How to use it</h3><p>Pick a city or find your own by name or postcode. Switch the clock between temperature, chance of rain or snow, and wind. Point at a bar, tap it, or use the arrow keys to read one hour. Rain and snow fall behind the glass only when the current conditions report them.</p>
+<h3>Method</h3><ul><li>Current conditions and forecasts come from weather models, blended by Open-Meteo for the exact spot. They are not readings from a thermometer on your street, and can differ from a nearby station.</li><li>The two hour outlook works in steps of 15 minutes. Outside North America and Central and Western Europe, those steps are estimated from hourly forecasts.</li><li>The pressure trend compares now with three hours ago.</li><li>Air quality is the United States index, from 0 to 500. Lower is better.</li><li>Alerts cover the United States only, in the words of the office that issued them.</li><li>The page asks for new data every 10 minutes while it is open. Your browser asks the weather services directly, so they see the place you chose. Your last place and units are remembered on this device only.</li></ul>
+<h3>Sources</h3><ul><li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Rounded and reworded for this page.</li><li>Air quality: CAMS ENSEMBLE data provider, Copernicus Atmosphere Monitoring Service, through Open-Meteo.</li><li>Place search: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, through Open-Meteo.</li><li>Alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a>.</li><li>Photos: Michael Discenza (New York), Austin Neill (Chicago), Henning Witzel (Los Angeles), Zhifei Zhou (Seattle) and Susan Q Yin (London), from Unsplash, CC0.</li><li>Typeface: Hanken Grotesk, SIL Open Font License.</li></ul>
+<h3>Use of AI</h3><p>Claude, from Anthropic, helped design, write and build this guide. It is not a source for any reading here.</p>
+<h3>Disclaimer</h3><p>For interest, not for safety decisions. In dangerous weather, follow your national weather service and local officials.</p>
+</div></dialog>
+<noscript><p style="padding:24px">This guide needs JavaScript to fetch the weather.</p></noscript>
+<script src="assets/weather/qi.js"></script><script src="assets/weather/fluid.js"></script><script src="assets/weather/air.js"></script><script src="assets/weather/source.js"></script><script src="assets/weather/app.js"></script>
+</body></html>
