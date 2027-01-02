@@ -213,7 +213,7 @@ function readings(){
    ['UV index',String(x.uv?.value??'–'),'',x.uv?.category||''],
    ['Air quality',String(a?.index??'–'),'',a?`US AQI, ${a.category.toLowerCase()}`:errs.air||'air' in data?'Not reported':'Arriving']];
   if(!host.dataset.on){host.dataset.on=1;host.replaceChildren(...rows.map((r,i)=>{const w=el('div','qi-well qi-readout'),b=el('div','value');w.style.setProperty('--i',i);b.append(el('span'),el('small'));w.append(el('p','qi-caption'),b,el('p','qi-caption'));return w}))}
-  rows.forEach(([n,v,u,note],i)=>{const w=host.children[i],[a,b]=w.querySelectorAll('p'),[c,d]=w.querySelector('.value').children;a.textContent=n;b.textContent=note;d.textContent=u;d.hidden=!u;setTimeout(()=>Air.roll(c,v),Fl.still()||c.dataset.v?0:i*70)});
+  rows.forEach(([n,v,u,note],i)=>{const w=host.children[i],[a,b]=w.querySelectorAll('p'),[c,d]=w.querySelector('.value').children;a.textContent=n;b.textContent=note;d.textContent=u;d.hidden=!u;c.dataset.next=v;setTimeout(()=>Air.roll(c,c.dataset.next),Fl.still()||c.dataset.v?0:i*70)});
 }
 function days(){
   const host=$('days'),all=(data.wx?.days||[]).filter(d=>Number.isFinite(d.lo)&&Number.isFinite(d.hi)).map(d=>({d,lo:d.lo,hi:d.hi}));
