@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Chicago and Vicinity · Story Field Guide № 013</title>
+<meta name="description" content="A late-1930s Rand McNally road map of Chicago and its suburbs you can search, trace, drive and measure, with today’s expressways and weather printed over it.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/chicago/guide.css"></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="press" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.35" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<canvas id="map" tabindex="0" role="application" aria-label="Map of Chicago and vicinity. Arrow keys move, plus and minus zoom."></canvas>
+<div id="load">Unfolding the map…</div>
+<div id="tip" hidden></div>
+<section id="panel" class="box" aria-label="Map tools">
+ <div class="guide"><a href="./">← All Field Guides</a><span>Field Guide Nº 013</span></div>
+ <header class="press"><h1>NAVIGATE</h1><button id="fold" aria-label="Collapse the tools" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 13l7-7 7 7"/></svg></button></header>
+ <nav role="tablist" class="press"><button role="tab" id="tab-find" data-t="find">Find</button><button role="tab" id="tab-roads" data-t="roads">Roads</button><button role="tab" id="tab-drive" data-t="drive">Drive</button><button role="tab" id="tab-ruler" data-t="ruler">Ruler</button><button role="tab" id="tab-traffic" data-t="traffic">Traffic</button><button role="tab" id="tab-weather" data-t="weather">Weather</button></nav>
+ <div class="pane" id="p-find">
+  <input class="in" id="q" type="search" placeholder="Search 206 places" aria-label="Search places" autocomplete="off">
+  <div class="chips press" id="kinds"></div>
+  <ul id="list"></ul>
+ </div>
+ <div class="pane" id="p-roads" hidden>
+  <p>Choose a route to trace it in red ink.</p>
+  <div class="signs press" id="signs"></div>
+  <div class="out" id="roadout" aria-live="polite"></div>
+ </div>
+ <div class="pane" id="p-drive" hidden>
+  <p>Type two places, or tap them on the map.</p>
+  <div class="ends"><label for="from">From</label><input class="in" id="from" list="pl" autocomplete="off"><label for="to">To</label><input class="in" id="to" list="pl" autocomplete="off"></div>
+  <datalist id="pl"></datalist>
+  <div class="row"><button class="act" id="swap">Swap</button><button class="act" id="dclear">Clear</button><button class="act" id="dtry">Try one</button></div>
+  <div class="out" id="driveout" aria-live="polite"></div>
+ </div>
+ <div class="pane" id="p-ruler" hidden>
+  <p>Tap points on the map to measure between them.</p>
+  <p class="big press" id="rmi">0.0 miles</p>
+  <div class="row"><button class="act" id="undo">Undo point</button><button class="act" id="rclear">Clear</button></div>
+ </div>
+ <div class="pane" id="p-traffic" hidden>
+  <p>Today’s expressways, printed over the old roads they replaced.</p>
+  <div class="key press" id="tkey" hidden></div>
+  <div class="row"><button class="act" id="tgo" hidden>Refresh</button><button class="act" id="tshow">Hide</button></div>
+  <div class="out" id="tout" aria-live="polite"></div>
+ </div>
+ <div class="pane" id="p-weather" hidden>
+  <div id="wout" aria-live="polite"></div>
+  <div class="row"><button class="act" id="wgo">Refresh</button><button class="act" id="wshow">Hide</button></div>
+ </div>
+ <button class="press" id="clear">Clear map</button>
+</section>
+<section id="card" class="box" hidden aria-live="polite"></section>
+<div id="zoom" class="box"><button class="press" id="zin" aria-label="Zoom in"><svg width="18" height="18" stroke="currentColor" stroke-width="3"><path d="M9 1v16M1 9h16"/></svg></button><button class="press" id="zout" aria-label="Zoom out"><svg width="18" height="18" stroke="currentColor" stroke-width="3"><path d="M1 9h16"/></svg></button><button class="press" id="zfit" aria-label="Show the whole map"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 6V1h5M12 1h5v5M17 12v5h-5M6 17H1v-5"/></svg></button></div>
+<div id="scale" class="press" aria-hidden="true"><div id="nums"></div><div id="bar"><i></i><i></i><i></i><i></i></div></div>
+<footer><span><span class="l">Unofficial interactive edition of a Rand McNally road map; not affiliated with or endorsed by Rand McNally. Not for navigation. Site leverages AI generated content from Anthropic. </span><span class="s">Unofficial edition, not for navigation. AI assisted.</span></span><b class="v">v1.0 - updated 01/01/27</b><button id="dlb" aria-expanded="false" aria-controls="dlm">Download</button><button id="smb">Sources &amp; Method</button></footer>
+<div id="dlm" class="box" hidden><button data-ex="html"><b>HTML file</b><small>Works on its own, about 12 MB</small></button><button data-ex="social"><b>Social post</b><small>1080 × 1350 PNG</small></button><button data-ex="poster"><b>Poster</b><small>16 × 60 in, 300 dpi PNG</small></button><p id="dls" role="status">The images use the routes now traced in red.</p></div>
+<section id="sm" class="box" role="dialog" aria-modal="true" aria-labelledby="smh" hidden><header><h1 id="smh">Sources &amp; Method</h1><button id="smx" aria-label="Close"><svg width="16" height="16" stroke="currentColor" stroke-width="3"><path d="M1 1l14 14M15 1L1 15"/></svg></button></header><div class="in2" tabindex="0">
+<h2>What this guide is</h2><p>A road map of Chicago and its suburbs, printed by Rand McNally &amp; Company around the late 1930s, turned into something you can search, trace, drive and measure. Every road and name is the original printing. Everything in red, and the weather marks, was added for this guide.</p>
+<h2>How to use it</h2><p>Drag to move, scroll or pinch to zoom, and click any name. <b>Find</b> lists 206 places. <b>Roads</b> traces thirteen numbered routes. <b>Drive</b> finds a way between two points along the printed roads. <b>Ruler</b> measures in a straight line. <b>Traffic</b> and <b>Weather</b> lay today over then. The map’s own key, top right, explains its lines and symbols.</p>
+<h2>Dating the map</h2><p>The sheet carries no year. We place it at about 1936 to 1940 from its names: Lincolnwood already has the name it took in 1936, while Niles Center has not yet become Skokie, which happened in 1940. That is an inference, not a printed fact.</p>
+<h2>Method</h2><ul><li>The map is one scan, 5,554 by 5,498 pixels, shown without retouching.</li><li>Places were read off the sheet and positioned by hand, so this is a selection, not every name printed.</li><li>Roads for Drive were extracted from the printed ink by software, then checked by eye. Mileage uses the map’s own scale. On crowded blocks a route may take an odd turn.</li><li>The thirteen traced routes follow the numbered shields. Routes 6, 14 and 330 stop where the shields could not be followed with confidence.</li><li>Modern positions come from fitting fifteen known places to the sheet. They usually land within a third of a mile, and can be off by half a mile.</li><li>Then-and-now notes were written for this guide from general references. Some were checked against the pages below; treat the rest as a starting point.</li></ul>
+<h2>Live layers</h2><ul><li>Weather shows the latest official reports from five airports: Midway, O’Hare, Chicago Executive, Lewis University and Gary. Cloud and rain marks between airports are estimated.</li><li>Expressway routes come from Natural Earth. Slowdowns and closures, when shown, come from TomTom.</li></ul>
+<h2>Sources</h2><ul><li>Base map: Chicago and Vicinity, copyright Rand McNally &amp; Company, Chicago. Lithographed in the U.S.A. Rights remain with their owner.</li><li><a href="https://aviationweather.gov/" target="_blank" rel="noopener">Aviation Weather Center, National Weather Service</a></li><li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a></li><li><a href="https://www.tomtom.com/" target="_blank" rel="noopener">TomTom traffic</a></li><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, for the “today’s map” links</li><li><a href="https://en.wikipedia.org/wiki/Skokie,_Illinois" target="_blank" rel="noopener">Skokie</a>, <a href="https://en.wikipedia.org/wiki/Lincolnwood,_Illinois" target="_blank" rel="noopener">Lincolnwood</a>, <a href="https://en.wikipedia.org/wiki/Oakbrook_Terrace,_Illinois" target="_blank" rel="noopener">Oakbrook Terrace</a>, <a href="https://en.wikipedia.org/wiki/Coffey_School_of_Aeronautics" target="_blank" rel="noopener">Coffey School of Aeronautics</a> and <a href="https://en.wikipedia.org/wiki/Ryan_Field_(1926)" target="_blank" rel="noopener">Ryan Field</a>, for the then-and-now notes</li></ul>
+<h2>Use of AI</h2><p>Claude, from Anthropic, helped read, trace, write and build this guide. It is not a source for any fact here.</p>
+<h2>Disclaimer</h2><p>An unofficial, educational edition. Not affiliated with or endorsed by Rand McNally. Do not use it to navigate.</p>
+</div></section>
+<script src="assets/chicago/map.js"></script><script src="assets/chicago/export.js"></script>
+</body></html>
